@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Tasks</title>
+    <link rel="stylesheet" href="{% static 'tasks/css/tasks.css' %}">
+</head>
+<body>
+
+    <h1>My To-Do Tasks</h1>
+
+    <!-- Search Bar -->
+    <form class="search-bar" method="GET" action="{% url 'show_tasks' %}">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search tasks..."
+            value="{{ query }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- Navigation Buttons -->
+    <div class="top-buttons">
+        <a href="{% url 'home' %}" class="back-btn">Home</a>
+        <a href="{% url 'create_task' %}" class="back-btn">Create Task</a>
+    </div>
+
+    <!-- Tasks Container -->
+    <div class="tasks-container">
+
+        {% if tasks %}
+            {% for task in tasks %}
+
+            <div class="task-card {{ task.importance }}">
+
+                <h2>{{ task.title }}</h2>
+
+                <p>
+                    <strong>Priority:</strong>
+                    <span class="priority">{{ task.importance|title }}</span>
+                </p>
+
+                <p>
+                    <strong>Scheduled:</strong>
+                    {{ task.scheduled_day }}
+                </p>
+
+                {% if task.start_time and task.end_time %}
+                    <p>
+                        <strong>Time:</strong>
+                        {{ task.start_time|time:"H:i" }} - {{ task.end_time|time:"H:i" }}
+                    </p>
+                {% else %}
+                    <p>
+                        <strong>Time:</strong> Not specified
+                    </p>
+                {% endif %}
+
+                <a href="{% url 'delete_task' task.id %}" class="delete-btn">
+                    Delete
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            {% if query %}
+                <p class="no-tasks">
+                    No tasks found for "{{ query }}"
+                </p>
+            {% else %}
+                <p class="no-tasks">
+                    No tasks yet. Create one now!
+                </p>
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

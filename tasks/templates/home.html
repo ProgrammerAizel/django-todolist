@@ -1,0 +1,22 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Az-lists</title>
+    <link rel="stylesheet" href="{% static 'tasks/css/home.css' %}">
+</head>
+<body>
+
+<div class="hero">
+    <h1>Welcome to Az-lists</h1>
+    <p>Your simple and clean To-Do app</p>
+    <div class="buttons">
+        <a class="btn create-btn" href="{% url 'create_task' %}">Create A Task</a>
+        <a class="btn view-btn" href="{% url 'show_tasks' %}">View Tasks</a>
+    </div>
+</div>
+
+</body>
+</html>
